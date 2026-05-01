@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Menu, X, ArrowRight, BarChart3, Briefcase, Award, GraduationCap, ChevronRight, Mail, Phone, BookOpen, TrendingUp, FlaskConical, Building2, ExternalLink, CheckCircle, Star } from "lucide-react";
+import { Menu, X, ArrowRight, BarChart3, Briefcase, Award, GraduationCap, ChevronRight, Mail, Phone, BookOpen, TrendingUp, FlaskConical, Building2, ExternalLink, CheckCircle, Star, Sparkles, IndianRupee } from "lucide-react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import photo1 from "@assets/1000076207-removebg-preview_1777631898285.png";
@@ -7,9 +7,9 @@ import photo2 from "@assets/1000079219-removebg-preview_1777631898284.png";
 
 const NAV_LINKS = [
   { name: "Expertise", href: "#services" },
+  { name: "Pricing", href: "#pricing" },
   { name: "Insights", href: "#blog" },
   { name: "Experience", href: "#experience" },
-  { name: "Credentials", href: "#credentials" },
   { name: "Contact", href: "#contact" },
 ];
 
@@ -19,7 +19,7 @@ const BLOG_POSTS = [
     icon: <FlaskConical className="h-4 w-4" />,
     title: "Ayurvedic Pharmacology in Modern Clinical Trials: A Systematic Review Framework",
     excerpt: "How to structure a rigorous BAMS thesis that bridges traditional Ayurvedic principles with evidence-based clinical methodology — from literature review to data validation.",
-    tag: "Academic Research",
+    tag: "Research Papers",
     readTime: "8 min read",
   },
   {
@@ -71,21 +71,60 @@ const STATS = [
   { value: "2000+", label: "Competitors Beaten" },
 ];
 
-const PROCESS_STEPS = [
+const DISTINCTIONS = [
+  { award: "Top 5 Space Race Innovator", body: "DRDO & ISRO — recognized by IAS Ramvataar Meena" },
+  { award: "1st Runner-up", body: "IIT Bombay Smart India Hackathon — Unified Multi-Model Mobility" },
+  { award: "Top 5 Innovations", body: "KPIT Sparkle — 2297+ competing teams nationwide" },
+  { award: "Youngest Student Entrepreneur", body: "BITS Pilani Roll of Honor" },
+  { award: "1st Runner-up", body: "Michelin Mobility Innovation Challenge — Top 2 of 2000+ teams, ₹75,000 prize" },
+  { award: "Selected Finalist", body: "Rajiv Gandhi Startup Conclave — pitched to CM Ashok Gehlot" },
+];
+
+const COMPANIES = [
+  { name: "Digifin Advisors", initials: "DA", sub: "Portfolio Manager", bg: "bg-emerald-900/60", text: "text-emerald-400", border: "border-emerald-800/50" },
+  { name: "MetroRide", initials: "MR", sub: "Program Manager / Founder's Office", bg: "bg-orange-900/60", text: "text-orange-400", border: "border-orange-800/50" },
+  { name: "ISRO", initials: "IS\nRO", sub: "Team Lead — Quantum Satellite", bg: "bg-blue-900/60", text: "text-blue-300", border: "border-blue-800/50" },
+  { name: "Classplus / Saarthi", initials: "CP", sub: "Program Manager", bg: "bg-purple-900/60", text: "text-purple-400", border: "border-purple-800/50" },
+  { name: "Futures First", initials: "FF", sub: "Derivative Trader", bg: "bg-red-900/60", text: "text-red-400", border: "border-red-800/50" },
+  { name: "UrbanTrack India", initials: "UT", sub: "Student Entrepreneur", bg: "bg-teal-900/60", text: "text-teal-400", border: "border-teal-800/50" },
+];
+
+const PRICING = [
   {
-    step: "01",
-    title: "Discovery Call",
-    desc: "We discuss your specific requirement — thesis, market report, equity note, or diligence — and agree on scope, depth, and deliverable format.",
+    service: "Research Paper Writing",
+    icon: <BookOpen className="h-6 w-6" />,
+    price: "₹2,500",
+    unit: "per paper",
+    fixed: true,
+    features: ["Thesis structuring", "Literature review", "Methodology design", "Citations & references", "Abstract & conclusion"],
+    cta: "Order Now",
   },
   {
-    step: "02",
-    title: "Research & Analysis",
-    desc: "Deep-dive into primary and secondary sources, financial models, or academic literature. Every deliverable is data-driven, not templated.",
+    service: "Startup Consultation",
+    icon: <TrendingUp className="h-6 w-6" />,
+    price: "Custom",
+    unit: "depends on scope",
+    fixed: false,
+    features: ["Market sizing & TAM/SAM/SOM", "Competitive landscape", "GTM strategy", "Pitch deck research", "Business model evaluation"],
+    cta: "Get a Quote",
   },
   {
-    step: "03",
-    title: "Structured Delivery",
-    desc: "You receive a polished, presentation-ready document with executive summary, key findings, and actionable recommendations — within the agreed timeline.",
+    service: "Due Diligence",
+    icon: <Briefcase className="h-6 w-6" />,
+    price: "Custom",
+    unit: "depends on scope",
+    fixed: false,
+    features: ["Financial risk assessment", "Operational review", "Cap table analysis", "M&A pre-diligence", "Startup audit report"],
+    cta: "Get a Quote",
+  },
+  {
+    service: "Equity Research",
+    icon: <BarChart3 className="h-6 w-6" />,
+    price: "Custom",
+    unit: "depends on scope",
+    fixed: false,
+    features: ["DCF & LBO modelling", "Peer comparable analysis", "Bloomberg data integration", "Sector deep-dives", "Investment thesis report"],
+    cta: "Get a Quote",
   },
 ];
 
@@ -114,17 +153,20 @@ export default function Home() {
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden selection:bg-primary selection:text-primary-foreground">
 
       {/* Navigation */}
-      <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b ${isScrolled ? "bg-background/90 backdrop-blur-md border-border py-3" : "bg-transparent border-transparent py-6"}`}>
+      <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b ${isScrolled ? "bg-background/90 backdrop-blur-md border-border py-3" : "bg-transparent border-transparent py-5"}`}>
         <div className="container mx-auto px-6 flex items-center justify-between">
           <div className="text-xl font-serif font-bold text-primary tracking-wider">SS.</div>
-          <nav className="hidden md:flex items-center gap-7">
+          <nav className="hidden md:flex items-center gap-6">
             {NAV_LINKS.map((link) => (
               <button key={link.name} onClick={() => scrollTo(link.href)}
                 className="text-xs font-medium text-muted-foreground hover:text-primary transition-colors uppercase tracking-widest">
                 {link.name}
               </button>
             ))}
-            <Button onClick={() => scrollTo("#contact")} className="rounded-none font-bold uppercase tracking-wider text-xs px-7">
+            <a href="/stratiq" className="flex items-center gap-1.5 text-xs font-medium border border-primary/40 text-primary px-3 py-1.5 hover:bg-primary hover:text-primary-foreground transition-colors uppercase tracking-widest font-mono">
+              <Sparkles className="h-3 w-3" /> StratIQ AI
+            </a>
+            <Button onClick={() => scrollTo("#contact")} className="rounded-none font-bold uppercase tracking-wider text-xs px-6 h-9">
               Consult
             </Button>
           </nav>
@@ -143,6 +185,9 @@ export default function Home() {
               {link.name}
             </button>
           ))}
+          <a href="/stratiq" className="flex items-center gap-2 text-primary text-lg font-mono border-b border-border pb-4">
+            <Sparkles className="h-4 w-4" /> StratIQ AI Engine
+          </a>
           <Button onClick={() => scrollTo("#contact")} size="lg" className="rounded-none mt-4 w-full">
             Book a Consultation
           </Button>
@@ -153,17 +198,10 @@ export default function Home() {
       <section className="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden">
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none" />
 
-        {/* Cutout figure */}
-        <motion.img
-          src={photo1}
-          alt="Shivam Soni"
+        <motion.img src={photo1} alt="Shivam Soni"
           className="hidden lg:block absolute bottom-0 right-[6%] h-[85vh] w-auto object-contain object-bottom z-10 pointer-events-none select-none"
           style={{ filter: "drop-shadow(0 0 40px rgba(212,160,23,0.08))" }}
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.5 }}
-        />
-        {/* Fade figure feet into background */}
+          initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.5 }} />
         <div className="hidden lg:block absolute bottom-0 right-0 w-[45%] h-32 bg-gradient-to-t from-background to-transparent z-20 pointer-events-none" />
 
         <div className="container mx-auto px-6 relative z-30">
@@ -181,13 +219,12 @@ export default function Home() {
               <span className="text-primary italic">Strategic</span> Analysis.
             </motion.h1>
 
-            <motion.p className="text-lg md:text-xl text-muted-foreground font-light max-w-lg mb-10 leading-relaxed"
+            <motion.p className="text-lg md:text-xl text-muted-foreground font-light max-w-lg mb-8 leading-relaxed"
               initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }}>
               Business Analyst & Portfolio Manager — MBA BITS Pilani. Turning complex data into decisions that move businesses, startups, and research forward.
             </motion.p>
 
-            {/* Trust signals */}
-            <motion.div className="flex flex-wrap gap-3 mb-10"
+            <motion.div className="flex flex-wrap gap-3 mb-8"
               initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.25 }}>
               {["ISRO Recognized", "BITS Pilani MBA", "Bloomberg Terminal", "IIT Hackathon Winner"].map((t) => (
                 <span key={t} className="flex items-center gap-1.5 text-xs text-primary/80 bg-primary/10 border border-primary/20 px-3 py-1.5 font-mono uppercase tracking-wider">
@@ -198,20 +235,20 @@ export default function Home() {
 
             <motion.div className="flex flex-col sm:flex-row gap-4"
               initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.3 }}>
-              <Button size="lg" className="rounded-none h-14 px-8 text-base font-semibold tracking-wide" onClick={() => scrollTo("#contact")}>
+              <Button size="lg" className="rounded-none h-13 px-8 text-base font-semibold tracking-wide py-4" onClick={() => scrollTo("#contact")}>
                 Book Consultation <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
-              <Button size="lg" variant="outline" className="rounded-none h-14 px-8 text-base font-semibold tracking-wide bg-transparent border-primary/30 hover:bg-primary/5 text-foreground hover:text-primary" onClick={() => scrollTo("#blog")}>
-                Read Insights
-              </Button>
+              <a href="/stratiq">
+                <Button size="lg" variant="outline" className="rounded-none h-13 px-8 text-base font-semibold tracking-wide py-4 bg-transparent border-primary/40 hover:bg-primary/10 text-primary w-full sm:w-auto">
+                  <Sparkles className="mr-2 h-4 w-4" /> Try StratIQ AI
+                </Button>
+              </a>
             </motion.div>
           </div>
         </div>
 
         <div className="absolute bottom-8 left-6 flex gap-6 text-xs font-mono text-muted-foreground uppercase tracking-widest z-30">
-          <span>MBA BITS Pilani</span>
-          <span>•</span>
-          <span>Portfolio Manager</span>
+          <span>MBA BITS Pilani</span><span>•</span><span>Portfolio Manager</span>
         </div>
       </section>
 
@@ -223,6 +260,28 @@ export default function Home() {
               <motion.div key={i} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}>
                 <div className="text-3xl md:text-4xl font-serif text-primary font-medium">{s.value}</div>
                 <div className="text-xs font-mono text-muted-foreground uppercase tracking-widest mt-1">{s.label}</div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── NOTABLE DISTINCTIONS (near top) ── */}
+      <section className="py-16 border-b border-border bg-card/20">
+        <div className="container mx-auto px-6">
+          <div className="flex items-center gap-4 mb-8">
+            <div className="h-px w-8 bg-primary" />
+            <span className="text-primary font-mono text-xs uppercase tracking-widest">Recognition</span>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {DISTINCTIONS.map((d, i) => (
+              <motion.div key={i} className="flex gap-3 items-start p-4 border border-border hover:border-primary/30 transition-colors bg-background"
+                initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.07 }}>
+                <Star className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                <div>
+                  <span className="font-medium text-sm block">{d.award}</span>
+                  <span className="text-muted-foreground text-xs leading-relaxed">{d.body}</span>
+                </div>
               </motion.div>
             ))}
           </div>
@@ -262,34 +321,107 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── HOW IT WORKS ── */}
-      <section className="py-28 border-b border-border">
-        <div className="container mx-auto px-6 max-w-5xl">
-          <div className="mb-16 text-center">
-            <div className="flex items-center justify-center gap-4 mb-4"><div className="h-px w-8 bg-primary" /><span className="text-primary font-mono text-xs uppercase tracking-widest">Process</span><div className="h-px w-8 bg-primary" /></div>
-            <h2 className="text-3xl md:text-5xl font-serif font-medium">How We Work Together</h2>
+      {/* ── PRICING ── */}
+      <section id="pricing" className="py-28 border-b border-border">
+        <div className="container mx-auto px-6">
+          <div className="mb-16 text-center max-w-2xl mx-auto">
+            <div className="flex items-center justify-center gap-4 mb-4"><div className="h-px w-8 bg-primary" /><span className="text-primary font-mono text-xs uppercase tracking-widest">Transparent Pricing</span><div className="h-px w-8 bg-primary" /></div>
+            <h2 className="text-3xl md:text-5xl font-serif font-medium mb-4">Simple, Clear Pricing</h2>
+            <p className="text-muted-foreground">Fixed pricing where scope is clear. Custom quotes for projects that need scoping — always discussed upfront, no surprises.</p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {PROCESS_STEPS.map((step, i) => (
-              <motion.div key={i} className="relative p-8 border border-border hover:border-primary/40 transition-colors"
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {PRICING.map((plan, i) => (
+              <motion.div key={i}
+                className={`border flex flex-col ${plan.fixed ? "border-primary/50 bg-primary/5 relative" : "border-border bg-background"}`}
+                initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}>
+                {plan.fixed && (
+                  <div className="absolute top-0 left-0 right-0 flex justify-center">
+                    <span className="bg-primary text-primary-foreground text-xs font-mono uppercase tracking-widest px-4 py-1 -translate-y-1/2">Fixed Rate</span>
+                  </div>
+                )}
+                <div className="p-7 flex-1">
+                  <div className="text-primary mb-4 mt-2">{plan.icon}</div>
+                  <h3 className="font-serif text-lg font-medium mb-3">{plan.service}</h3>
+                  <div className="mb-6">
+                    <div className="flex items-baseline gap-1">
+                      <span className="text-3xl font-serif font-medium text-primary">{plan.price}</span>
+                    </div>
+                    <div className="text-xs text-muted-foreground font-mono mt-0.5 uppercase tracking-wider">{plan.unit}</div>
+                  </div>
+                  <ul className="space-y-2.5">
+                    {plan.features.map((f) => (
+                      <li key={f} className="flex items-start gap-2 text-sm text-muted-foreground">
+                        <ChevronRight className="h-3.5 w-3.5 text-primary shrink-0 mt-0.5" />
+                        {f}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="p-7 pt-0">
+                  <Button onClick={() => scrollTo("#contact")} className={`w-full rounded-none h-11 text-xs font-mono uppercase tracking-widest ${plan.fixed ? "" : "bg-transparent border border-border text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-colors"}`}
+                    variant={plan.fixed ? "default" : "outline"}>
+                    {plan.cta}
+                  </Button>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* StratIQ AI upsell */}
+          <motion.div className="mt-12 border border-primary/30 bg-primary/5 p-8 flex flex-col md:flex-row items-center justify-between gap-6"
+            initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+            <div className="flex items-center gap-5">
+              <div className="h-12 w-12 border border-primary/30 bg-primary/10 flex items-center justify-center shrink-0">
+                <Sparkles className="h-5 w-5 text-primary" />
+              </div>
+              <div>
+                <div className="font-serif text-lg font-medium mb-1">StratIQ — AI Research Engine</div>
+                <p className="text-sm text-muted-foreground">Instant AI-powered research across all domains — BAMS, equity, startups, market analysis. One-time access.</p>
+              </div>
+            </div>
+            <div className="flex items-center gap-6 shrink-0">
+              <div className="text-center">
+                <div className="flex items-center gap-1 text-2xl font-serif text-primary font-medium"><IndianRupee className="h-5 w-5" />500</div>
+                <div className="text-xs text-muted-foreground font-mono uppercase tracking-wider">one-time</div>
+              </div>
+              <a href="/stratiq">
+                <Button className="rounded-none px-8 font-mono text-xs uppercase tracking-widest">
+                  Access StratIQ <ArrowRight className="ml-2 h-3 w-3" />
+                </Button>
+              </a>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ── HOW IT WORKS ── */}
+      <section className="py-24 bg-card/20 border-b border-border">
+        <div className="container mx-auto px-6 max-w-5xl">
+          <div className="mb-14 text-center">
+            <div className="flex items-center justify-center gap-4 mb-4"><div className="h-px w-8 bg-primary" /><span className="text-primary font-mono text-xs uppercase tracking-widest">Process</span><div className="h-px w-8 bg-primary" /></div>
+            <h2 className="text-3xl md:text-4xl font-serif font-medium">How We Work Together</h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              { step: "01", title: "Discovery Call", desc: "We discuss your requirement — thesis, market report, equity note, or diligence — and agree on scope, depth, and deliverable format." },
+              { step: "02", title: "Research & Analysis", desc: "Deep-dive into primary and secondary sources, financial models, or academic literature. Every deliverable is data-driven, not templated." },
+              { step: "03", title: "Structured Delivery", desc: "You receive a polished, presentation-ready document with executive summary, key findings, and actionable recommendations — on time." },
+            ].map((step, i) => (
+              <motion.div key={i} className="relative p-8 border border-border hover:border-primary/40 transition-colors bg-background"
                 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.15 }}>
-                <div className="text-6xl font-serif text-primary/10 font-bold absolute top-4 right-6 leading-none">{step.step}</div>
+                <div className="text-6xl font-serif text-primary/10 font-bold absolute top-4 right-5 leading-none">{step.step}</div>
                 <div className="text-xs font-mono text-primary uppercase tracking-widest mb-4">{step.step}</div>
                 <h3 className="text-xl font-serif font-medium mb-3">{step.title}</h3>
                 <p className="text-muted-foreground text-sm leading-relaxed">{step.desc}</p>
               </motion.div>
             ))}
           </div>
-          <div className="mt-12 text-center">
-            <Button size="lg" className="rounded-none h-14 px-12 font-semibold tracking-wide" onClick={() => scrollTo("#contact")}>
-              Start Your Project <ArrowRight className="ml-2 h-4 w-4" />
-            </Button>
-          </div>
         </div>
       </section>
 
       {/* ── BLOG / INSIGHTS ── */}
-      <section id="blog" className="py-28 bg-card/20 border-b border-border">
+      <section id="blog" className="py-28 border-b border-border">
         <div className="container mx-auto px-6">
           <div className="mb-10 flex flex-col md:flex-row justify-between items-end gap-6">
             <div>
@@ -298,8 +430,6 @@ export default function Home() {
               <p className="text-muted-foreground max-w-xl">Deep-dive articles across business, equity markets, academic research, and startup strategy — the same frameworks applied in real engagements.</p>
             </div>
           </div>
-
-          {/* Filter Pills */}
           <div className="flex flex-wrap gap-2 mb-10">
             {filters.map((f) => (
               <button key={f} onClick={() => setActiveFilter(f)}
@@ -308,7 +438,6 @@ export default function Home() {
               </button>
             ))}
           </div>
-
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredPosts.map((post, i) => (
               <motion.div key={post.title} className="bg-background border border-border p-7 hover:border-primary/40 transition-all group cursor-pointer flex flex-col"
@@ -331,9 +460,8 @@ export default function Home() {
               </motion.div>
             ))}
           </div>
-
           <div className="mt-12 text-center border-t border-border pt-12">
-            <p className="text-muted-foreground mb-6 text-sm">Need a custom analysis or research paper on a topic not covered here?</p>
+            <p className="text-muted-foreground mb-6 text-sm">Need a custom analysis or research paper on a specific topic?</p>
             <Button variant="outline" size="lg" className="rounded-none h-12 px-10 border-primary/40 text-primary hover:bg-primary hover:text-primary-foreground transition-colors" onClick={() => scrollTo("#contact")}>
               Request a Custom Report
             </Button>
@@ -341,42 +469,26 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── EXPERIENCE TIMELINE ── */}
-      <section id="experience" className="py-28 border-b border-border">
+      {/* ── EXPERIENCE TIMELINE — logos, no dates ── */}
+      <section id="experience" className="py-28 border-b border-border bg-card/10">
         <div className="container mx-auto px-6 max-w-5xl">
           <div className="mb-16 text-center">
             <div className="flex items-center justify-center gap-4 mb-4"><div className="h-px w-8 bg-primary" /><span className="text-primary font-mono text-xs uppercase tracking-widest">Background</span><div className="h-px w-8 bg-primary" /></div>
             <h2 className="text-3xl md:text-5xl font-serif font-medium">Professional Tenure</h2>
           </div>
-          <div className="space-y-10">
-            {[
-              { role: "Portfolio Manager", company: "Digiﬁn Advisors", date: "Aug 2024 – Present" },
-              { role: "Program Manager / Founder's Office", company: "MetroRide", date: "May 2023 – Aug 2024" },
-              { role: "Team Lead — Quantum Satellite", company: "ISRO, Govt. of India", date: "2022 – 2023" },
-              { role: "Program Manager", company: "Classplus / Saarthi", date: "June 2021 – Oct 2022" },
-              { role: "Derivative Trader", company: "Futures First", date: "Feb – May 2021" },
-              { role: "Student Entrepreneur", company: "UrbanTrack India", date: "July 2018 – Jan 2021" },
-            ].map((exp, i) => (
-              <motion.div key={i} className="relative pl-8 md:pl-0"
-                initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: i * 0.08 }}>
-                <div className="md:grid md:grid-cols-[1fr_20px_1fr] gap-6 items-center">
-                  <div className="hidden md:block text-right pr-4">
-                    <div className="text-lg font-serif text-primary">{exp.role}</div>
-                    <div className="font-mono text-sm text-muted-foreground mt-0.5">{exp.company}</div>
-                  </div>
-                  <div className="absolute left-0 top-1.5 md:relative md:flex md:justify-center md:items-start md:pt-2">
-                    <div className="h-2.5 w-2.5 rounded-full bg-primary ring-2 ring-primary/20 relative z-10" />
-                    {i < 5 && <div className="absolute left-[4px] top-3 bottom-[-40px] w-px bg-border md:hidden" />}
-                  </div>
-                  <div className="pb-8 md:pb-0 pl-0">
-                    <div className="md:hidden mb-1">
-                      <div className="text-lg font-serif text-primary">{exp.role}</div>
-                      <div className="font-mono text-sm text-muted-foreground">{exp.company}</div>
-                    </div>
-                    <span className="inline-block px-3 py-1 bg-secondary text-secondary-foreground text-xs font-mono uppercase tracking-wider border border-border">
-                      {exp.date}
-                    </span>
-                  </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {COMPANIES.map((c, i) => (
+              <motion.div key={i}
+                className={`${c.bg} border ${c.border} p-6 flex items-center gap-5 hover:scale-[1.02] transition-transform`}
+                initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }}>
+                {/* Logo badge */}
+                <div className={`h-14 w-14 shrink-0 rounded-none border ${c.border} flex items-center justify-center font-mono font-bold text-sm leading-tight text-center whitespace-pre-line ${c.text} bg-black/20`}>
+                  {c.initials}
+                </div>
+                <div>
+                  <div className="font-serif text-base font-medium text-foreground">{c.name}</div>
+                  <div className={`text-xs font-mono mt-1 ${c.text}`}>{c.sub}</div>
                 </div>
               </motion.div>
             ))}
@@ -384,19 +496,15 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── CREDENTIALS & ACHIEVEMENTS ── */}
+      {/* ── CREDENTIALS ── */}
       <section id="credentials" className="py-28 bg-card border-y border-border relative overflow-hidden">
-        {/* B&W cutout ghost — credentials section */}
-        <motion.img
-          src={photo2}
-          alt=""
+        <motion.img src={photo2} alt=""
           className="hidden xl:block absolute bottom-0 right-0 h-[70vh] w-auto object-contain object-bottom opacity-[0.12] pointer-events-none select-none z-0"
-          initial={{ opacity: 0 }} whileInView={{ opacity: 0.12 }} viewport={{ once: true }} transition={{ duration: 1 }}
-        />
+          initial={{ opacity: 0 }} whileInView={{ opacity: 0.12 }} viewport={{ once: true }} transition={{ duration: 1 }} />
         <div className="container mx-auto px-6 relative z-10">
           <div className="mb-14">
-            <div className="flex items-center gap-4 mb-4"><div className="h-px w-8 bg-primary" /><span className="text-primary font-mono text-xs uppercase tracking-widest">Why Trust Me</span></div>
-            <h2 className="text-3xl md:text-5xl font-serif font-medium">Credentials & Recognition</h2>
+            <div className="flex items-center gap-4 mb-4"><div className="h-px w-8 bg-primary" /><span className="text-primary font-mono text-xs uppercase tracking-widest">Qualifications</span></div>
+            <h2 className="text-3xl md:text-5xl font-serif font-medium">Academic Credentials</h2>
           </div>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
             <div>
@@ -422,9 +530,7 @@ export default function Home() {
                 <h4 className="text-xs font-mono text-muted-foreground uppercase tracking-widest mb-4">Technical Arsenal</h4>
                 <div className="flex flex-wrap gap-2">
                   {["Due Diligence", "AI Risk Assessment", "Advanced Excel", "DCF/LBO/MA Modeling", "Bloomberg Terminal", "Equity & Debt Analysis", "Balance Sheet Analysis", "MIS Reporting"].map((skill) => (
-                    <span key={skill} className="px-3 py-1.5 border border-border bg-background text-xs font-mono">
-                      {skill}
-                    </span>
+                    <span key={skill} className="px-3 py-1.5 border border-border bg-background text-xs font-mono">{skill}</span>
                   ))}
                 </div>
               </div>
@@ -432,27 +538,21 @@ export default function Home() {
             <div>
               <div className="flex items-center gap-3 mb-8">
                 <Award className="text-primary h-5 w-5" />
-                <h3 className="text-2xl font-serif font-medium">Notable Distinctions</h3>
+                <h3 className="text-2xl font-serif font-medium">Why Clients Trust Me</h3>
               </div>
-              <ul className="space-y-5">
-                {[
-                  { award: "Top 5 Space Race Innovator", body: "DRDO & ISRO — recognized by IAS Ramvataar Meena" },
-                  { award: "1st Runner-up", body: "IIT Bombay Smart India Hackathon — Unified Multi-Model Mobility" },
-                  { award: "Top 5 Innovations", body: "KPIT Sparkle — 2297+ competing teams nationwide" },
-                  { award: "Youngest Student Entrepreneur", body: "BITS Pilani Roll of Honor" },
-                  { award: "1st Runner-up", body: "Michelin Mobility Innovation Challenge — Top 2 of 2000+ teams, INR 75,000 prize" },
-                  { award: "Selected Finalist", body: "Rajiv Gandhi Startup Conclave — pitched to CM Ashok Gehlot" },
-                ].map((a, i) => (
-                  <motion.li key={i} className="flex gap-3 items-start"
-                    initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }}>
-                    <Star className="h-4 w-4 text-primary shrink-0 mt-0.5" />
-                    <div>
-                      <span className="font-medium text-sm">{a.award}</span>
-                      <span className="text-muted-foreground text-sm"> — {a.body}</span>
-                    </div>
-                  </motion.li>
+              <div className="space-y-4 text-sm text-muted-foreground leading-relaxed">
+                <p>With an MBA from BITS Pilani and hands-on experience across ISRO, Futures First, and MetroRide, my analysis is not academic — it is forged in real capital allocation and high-stakes environments.</p>
+                <p>I have led projects that competed against 2000+ teams nationally, been recognized by DRDO and ISRO, and built an equity portfolio from scratch. Every deliverable I produce carries that standard.</p>
+                <p className="text-foreground font-medium">You don't get a template. You get thinking.</p>
+              </div>
+              <div className="mt-8 p-6 border border-primary/20 bg-primary/5">
+                <div className="text-xs font-mono text-primary uppercase tracking-widest mb-3">Client Promise</div>
+                {["Delivered on time, every time", "Data-backed, not opinion-led", "Confidentiality guaranteed", "One revision included in every project"].map((p) => (
+                  <div key={p} className="flex items-center gap-2 text-sm text-muted-foreground py-1.5 border-b border-border/50 last:border-0">
+                    <CheckCircle className="h-3.5 w-3.5 text-primary shrink-0" />{p}
+                  </div>
                 ))}
-              </ul>
+              </div>
             </div>
           </div>
         </div>
@@ -469,14 +569,14 @@ export default function Home() {
                 <h2 className="text-4xl font-serif font-medium mb-4">Start a Conversation.</h2>
                 <p className="text-muted-foreground mb-8 leading-relaxed">Whether you need a research paper structured, a market study commissioned, an equity deep-dive, or diligence on a deal — reach out. First response within 24 hours.</p>
                 <div className="space-y-4 font-mono text-sm">
-                  <a href="mailto:1.ssoni1999@gmail.com" data-testid="link-email"
+                  <a href="mailto:1.ssoni1999@gmail.com"
                     className="flex items-center gap-4 hover:text-primary transition-colors group">
                     <div className="h-10 w-10 border border-border flex items-center justify-center group-hover:border-primary transition-colors shrink-0">
                       <Mail className="h-4 w-4" />
                     </div>
                     1.ssoni1999@gmail.com
                   </a>
-                  <a href="tel:+917073630877" data-testid="link-phone"
+                  <a href="tel:+917073630877"
                     className="flex items-center gap-4 hover:text-primary transition-colors group">
                     <div className="h-10 w-10 border border-border flex items-center justify-center group-hover:border-primary transition-colors shrink-0">
                       <Phone className="h-4 w-4" />
@@ -488,35 +588,28 @@ export default function Home() {
               <form className="space-y-5" onSubmit={(e) => e.preventDefault()}>
                 <div className="space-y-1.5">
                   <label className="text-xs font-mono uppercase tracking-widest text-muted-foreground">Full Name</label>
-                  <input type="text" data-testid="input-name"
-                    className="w-full bg-background border border-border px-4 py-3 focus:outline-none focus:border-primary transition-colors rounded-none text-sm"
-                    placeholder="Your Name" />
+                  <input type="text" className="w-full bg-background border border-border px-4 py-3 focus:outline-none focus:border-primary transition-colors rounded-none text-sm" placeholder="Your Name" />
                 </div>
                 <div className="space-y-1.5">
                   <label className="text-xs font-mono uppercase tracking-widest text-muted-foreground">Email Address</label>
-                  <input type="email" data-testid="input-email"
-                    className="w-full bg-background border border-border px-4 py-3 focus:outline-none focus:border-primary transition-colors rounded-none text-sm"
-                    placeholder="you@company.com" />
+                  <input type="email" className="w-full bg-background border border-border px-4 py-3 focus:outline-none focus:border-primary transition-colors rounded-none text-sm" placeholder="you@company.com" />
                 </div>
                 <div className="space-y-1.5">
                   <label className="text-xs font-mono uppercase tracking-widest text-muted-foreground">Service Needed</label>
-                  <select data-testid="select-service"
-                    className="w-full bg-background border border-border px-4 py-3 focus:outline-none focus:border-primary transition-colors rounded-none text-sm text-muted-foreground">
+                  <select className="w-full bg-background border border-border px-4 py-3 focus:outline-none focus:border-primary transition-colors rounded-none text-sm text-muted-foreground">
                     <option value="">Select a service...</option>
-                    <option>Research Paper Writing</option>
-                    <option>Market Research & Analysis</option>
-                    <option>Equity Research</option>
-                    <option>Business Diligence</option>
-                    <option>Other</option>
+                    <option>Research Paper Writing — ₹2,500</option>
+                    <option>Startup Consultation — Custom Quote</option>
+                    <option>Due Diligence — Custom Quote</option>
+                    <option>Equity Research — Custom Quote</option>
+                    <option>StratIQ AI Access — ₹500</option>
                   </select>
                 </div>
                 <div className="space-y-1.5">
                   <label className="text-xs font-mono uppercase tracking-widest text-muted-foreground">Brief</label>
-                  <textarea rows={4} data-testid="input-message"
-                    className="w-full bg-background border border-border px-4 py-3 focus:outline-none focus:border-primary transition-colors resize-none rounded-none text-sm"
-                    placeholder="Describe your requirement in a few lines..." />
+                  <textarea rows={4} className="w-full bg-background border border-border px-4 py-3 focus:outline-none focus:border-primary transition-colors resize-none rounded-none text-sm" placeholder="Describe your requirement in a few lines..." />
                 </div>
-                <Button type="submit" data-testid="button-submit" className="w-full rounded-none h-13 font-bold tracking-wider uppercase text-sm py-4">
+                <Button type="submit" className="w-full rounded-none font-bold tracking-wider uppercase text-sm py-4 h-auto">
                   Send Request <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
               </form>
@@ -530,6 +623,9 @@ export default function Home() {
         <div className="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-mono text-muted-foreground">
           <div>&copy; {new Date().getFullYear()} Shivam Soni. All rights reserved.</div>
           <div className="flex gap-6">
+            <a href="/stratiq" className="hover:text-primary transition-colors flex items-center gap-1">
+              <Sparkles className="h-3 w-3" /> StratIQ AI
+            </a>
             <span>MBA BITS Pilani</span>
             <span>Pilani, India</span>
           </div>
