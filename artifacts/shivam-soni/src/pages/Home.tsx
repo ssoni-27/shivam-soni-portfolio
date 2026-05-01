@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import { Menu, X, ArrowRight, BarChart3, Briefcase, Award, GraduationCap, ChevronRight, Mail, Phone } from "lucide-react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import photo1 from "@assets/1000076207_1777631650644.jpg";
-import photo2 from "@assets/1000079219_1777631650644.jpg";
+import photo1 from "@assets/1000076207-removebg-preview_1777631898285.png";
+import photo2 from "@assets/1000079219-removebg-preview_1777631898284.png";
 
 const NAV_LINKS = [
   { name: "Expertise", href: "#services" },
@@ -89,10 +89,25 @@ export default function Home() {
       <section className="relative min-h-screen flex items-center pt-24 pb-12 overflow-hidden">
         {/* Subtle grid background */}
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff0a_1px,transparent_1px),linear-gradient(to_bottom,#ffffff0a_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)] pointer-events-none"></div>
+
+        {/* Cutout figure — stands at the right, bottom-anchored, blends with background */}
+        <motion.div
+          className="hidden lg:block absolute bottom-0 right-[8%] z-10 pointer-events-none select-none"
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.4 }}
+        >
+          <img
+            src={photo1}
+            alt="Shivam Soni"
+            className="h-[82vh] w-auto object-contain object-bottom drop-shadow-[0_0_60px_rgba(212,160,23,0.10)]"
+          />
+          {/* Subtle fade at the feet so figure merges with the section bottom */}
+          <div className="absolute bottom-0 left-0 right-0 h-28 bg-gradient-to-t from-background to-transparent pointer-events-none" />
+        </motion.div>
         
-        <div className="container mx-auto px-6 relative z-10">
-          <div className="flex items-center gap-16 w-full">
-          <div className="max-w-2xl flex-1">
+        <div className="container mx-auto px-6 relative z-20">
+          <div className="max-w-xl lg:max-w-2xl">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -115,7 +130,7 @@ export default function Home() {
             </motion.h1>
             
             <motion.p 
-              className="text-xl md:text-2xl text-muted-foreground font-light max-w-2xl mb-12 leading-relaxed"
+              className="text-xl md:text-2xl text-muted-foreground font-light max-w-xl mb-12 leading-relaxed"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
@@ -137,29 +152,9 @@ export default function Home() {
               </Button>
             </motion.div>
           </div>
-
-          {/* Hero Photo */}
-          <motion.div
-            className="hidden lg:block shrink-0"
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-          >
-            <div className="relative w-72 h-96">
-              <div className="absolute inset-0 border border-primary/30 translate-x-3 translate-y-3"></div>
-              <img
-                src={photo1}
-                alt="Shivam Soni"
-                className="relative z-10 w-full h-full object-cover object-top grayscale-[20%]"
-              />
-              <div className="absolute bottom-0 left-0 right-0 h-1/3 bg-gradient-to-t from-background/60 to-transparent z-20"></div>
-            </div>
-          </motion.div>
-
-          </div>
         </div>
 
-        <div className="absolute bottom-10 left-6 md:left-auto md:right-10 flex gap-6 text-sm font-mono text-muted-foreground uppercase tracking-widest">
+        <div className="absolute bottom-10 left-6 flex gap-6 text-sm font-mono text-muted-foreground uppercase tracking-widest z-20">
           <span>MBA BITS Pilani</span>
           <span className="hidden sm:inline">•</span>
           <span>Portfolio Manager</span>
@@ -266,25 +261,25 @@ export default function Home() {
       </section>
 
       {/* Credentials & Achievements */}
-      <section id="credentials" className="py-32 bg-card border-y border-border">
-        <div className="container mx-auto px-6">
-          {/* Second photo accent */}
-          <div className="flex justify-center mb-16">
-            <motion.div
-              className="relative w-48 h-64"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-            >
-              <div className="absolute inset-0 border border-primary/40 -translate-x-3 translate-y-3"></div>
-              <img
-                src={photo2}
-                alt="Shivam Soni"
-                className="relative z-10 w-full h-full object-cover object-top"
-              />
-            </motion.div>
-          </div>
+      <section id="credentials" className="py-32 bg-card border-y border-border relative overflow-hidden">
+        {/* B&W cutout figure on the right — blends into dark background */}
+        <motion.div
+          className="hidden xl:block absolute bottom-0 right-0 z-0 pointer-events-none select-none"
+          initial={{ opacity: 0, x: 40 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.9, delay: 0.2 }}
+        >
+          <img
+            src={photo2}
+            alt="Shivam Soni"
+            className="h-[75vh] w-auto object-contain object-bottom opacity-30"
+          />
+          <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-card to-transparent pointer-events-none" />
+          <div className="absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-card to-transparent pointer-events-none" />
+        </motion.div>
+
+        <div className="container mx-auto px-6 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
             
             {/* Education */}
