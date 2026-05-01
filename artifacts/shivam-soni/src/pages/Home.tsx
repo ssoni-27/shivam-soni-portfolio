@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
-import { Menu, X, ArrowRight, BarChart3, Briefcase, Award, GraduationCap, ChevronRight, Mail, Phone, Linkedin, ArrowUpRight } from "lucide-react";
+import { Menu, X, ArrowRight, BarChart3, Briefcase, Award, GraduationCap, ChevronRight, Mail, Phone } from "lucide-react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
+import photo1 from "@assets/1000076207_1777631650644.jpg";
+import photo2 from "@assets/1000079219_1777631650644.jpg";
 
 const NAV_LINKS = [
   { name: "Expertise", href: "#services" },
@@ -89,7 +91,8 @@ export default function Home() {
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff0a_1px,transparent_1px),linear-gradient(to_bottom,#ffffff0a_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)] pointer-events-none"></div>
         
         <div className="container mx-auto px-6 relative z-10">
-          <div className="max-w-4xl">
+          <div className="flex items-center gap-16 w-full">
+          <div className="max-w-2xl flex-1">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -133,6 +136,26 @@ export default function Home() {
                 View Capabilities
               </Button>
             </motion.div>
+          </div>
+
+          {/* Hero Photo */}
+          <motion.div
+            className="hidden lg:block shrink-0"
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, delay: 0.3 }}
+          >
+            <div className="relative w-72 h-96">
+              <div className="absolute inset-0 border border-primary/30 translate-x-3 translate-y-3"></div>
+              <img
+                src={photo1}
+                alt="Shivam Soni"
+                className="relative z-10 w-full h-full object-cover object-top grayscale-[20%]"
+              />
+              <div className="absolute bottom-0 left-0 right-0 h-1/3 bg-gradient-to-t from-background/60 to-transparent z-20"></div>
+            </div>
+          </motion.div>
+
           </div>
         </div>
 
@@ -200,41 +223,12 @@ export default function Home() {
           
           <div className="space-y-12">
             {[
-              {
-                role: "Portfolio Manager",
-                company: "Digiﬁn Advisors",
-                date: "Aug 2024 – Present",
-                loc: "Ahmedabad",
-                desc: "Directed financial due diligence for a $47M USD acquisition. Built complex DCF, LBO, and M&A financial models. Conducted rigorous analysis utilizing Bloomberg Terminal."
-              },
-              {
-                role: "Program Manager / Founder's Office",
-                company: "MetroRide",
-                date: "May 2023 – Aug 2024",
-                loc: "Hyderabad",
-                desc: "Led M&A due diligence processes and successfully raised $800K USD while managing relationships with institutional investors."
-              },
-              {
-                role: "Team Lead",
-                company: "ISRO, Govt. of India",
-                date: "Previous",
-                loc: "Bangalore",
-                desc: "Designed a Quantum CubeSat satellite prototype integrating AI neural networks. Successfully deployed Li-Fi communications between DRDO and ISRO Bangalore facilities."
-              },
-              {
-                role: "Program Manager",
-                company: "Classplus/Saarthi",
-                date: "June 2021 – Oct 2022",
-                loc: "Noida",
-                desc: "Architected comprehensive financial dashboards and spearheaded investor reporting initiatives to provide transparent operational metrics."
-              },
-              {
-                role: "Student Entrepreneur",
-                company: "UrbanTrack India",
-                date: "July 2018 – Jan 2021",
-                loc: "BITS Pilani",
-                desc: "Founded and built India's first shared mobility-as-a-service platform. Successfully raised $0.5M funding directly from BITS Pilani."
-              }
+              { role: "Portfolio Manager", company: "Digiﬁn Advisors", date: "Aug 2024 – Present" },
+              { role: "Program Manager / Founder's Office", company: "MetroRide", date: "May 2023 – Aug 2024" },
+              { role: "Team Lead", company: "ISRO, Govt. of India", date: "2022 – 2023" },
+              { role: "Program Manager", company: "Classplus / Saarthi", date: "June 2021 – Oct 2022" },
+              { role: "Derivative Trader", company: "Futures First", date: "Feb 2021 – May 2021" },
+              { role: "Student Entrepreneur", company: "UrbanTrack India", date: "July 2018 – Jan 2021" }
             ].map((exp, i) => (
               <motion.div 
                 key={i}
@@ -244,26 +238,25 @@ export default function Home() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
               >
-                <div className="md:grid md:grid-cols-[1fr_2px_1fr] gap-8 items-start">
-                  <div className="hidden md:block text-right pt-1">
+                <div className="md:grid md:grid-cols-[1fr_2px_1fr] gap-8 items-center">
+                  <div className="hidden md:block text-right">
                     <div className="text-xl font-serif text-primary">{exp.role}</div>
                     <div className="font-mono text-sm text-muted-foreground mt-1">{exp.company}</div>
                   </div>
                   
                   <div className="absolute left-0 top-2 md:relative md:top-0 md:left-auto md:flex md:justify-center md:h-full">
-                    <div className="h-2 w-2 rounded-full bg-primary relative z-10 md:mt-2"></div>
-                    <div className="absolute left-[3px] top-2 bottom-[-48px] w-px bg-border md:left-1/2 md:-translate-x-1/2 last:bottom-0"></div>
+                    <div className="h-2 w-2 rounded-full bg-primary relative z-10 md:mt-0"></div>
+                    <div className="absolute left-[3px] top-2 bottom-[-48px] w-px bg-border md:left-1/2 md:-translate-x-1/2"></div>
                   </div>
 
-                  <div className="pb-8 md:pb-0">
-                    <div className="md:hidden mb-2">
+                  <div className="pb-8 md:pb-6">
+                    <div className="md:hidden mb-1">
                       <div className="text-xl font-serif text-primary">{exp.role}</div>
                       <div className="font-mono text-sm text-muted-foreground">{exp.company}</div>
                     </div>
-                    <div className="inline-block px-3 py-1 bg-secondary text-secondary-foreground text-xs font-mono uppercase tracking-wider mb-4 border border-border">
-                      {exp.date} | {exp.loc}
+                    <div className="inline-block px-3 py-1 bg-secondary text-secondary-foreground text-xs font-mono uppercase tracking-wider border border-border">
+                      {exp.date}
                     </div>
-                    <p className="text-muted-foreground leading-relaxed">{exp.desc}</p>
                   </div>
                 </div>
               </motion.div>
@@ -275,6 +268,23 @@ export default function Home() {
       {/* Credentials & Achievements */}
       <section id="credentials" className="py-32 bg-card border-y border-border">
         <div className="container mx-auto px-6">
+          {/* Second photo accent */}
+          <div className="flex justify-center mb-16">
+            <motion.div
+              className="relative w-48 h-64"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+            >
+              <div className="absolute inset-0 border border-primary/40 -translate-x-3 translate-y-3"></div>
+              <img
+                src={photo2}
+                alt="Shivam Soni"
+                className="relative z-10 w-full h-full object-cover object-top"
+              />
+            </motion.div>
+          </div>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
             
             {/* Education */}
@@ -369,12 +379,6 @@ export default function Home() {
                       <Phone className="h-4 w-4" />
                     </div>
                     +91 7073630877
-                  </a>
-                  <a href="https://www.linkedin.com/in/shivam-soni-659a95163/" target="_blank" rel="noreferrer" className="flex items-center gap-4 hover:text-primary transition-colors group">
-                    <div className="h-10 w-10 border border-border flex items-center justify-center group-hover:border-primary transition-colors">
-                      <Linkedin className="h-4 w-4" />
-                    </div>
-                    LinkedIn Profile <ArrowUpRight className="h-3 w-3 ml-1 opacity-50" />
                   </a>
                 </div>
               </div>
