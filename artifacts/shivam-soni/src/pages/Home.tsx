@@ -465,71 +465,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── BLOG / INSIGHTS ── */}
-      <section id="blog" className="py-28 border-b border-border">
-        <div className="container mx-auto px-6">
-          <div className="mb-10 flex flex-col md:flex-row justify-between items-end gap-6">
-            <div>
-              <div className="flex items-center gap-4 mb-4"><div className="h-px w-8 bg-primary" /><span className="text-primary font-mono text-xs uppercase tracking-widest">Research Library</span></div>
-              <h2 className="text-3xl md:text-5xl font-serif font-medium mb-3">Research & Analysis</h2>
-              <p className="text-muted-foreground max-w-xl">60 deep-dive articles across all domains — the same frameworks applied in real engagements, shared freely.</p>
-            </div>
-            <div className="text-right shrink-0">
-              <div className="text-3xl font-serif text-primary font-medium">60</div>
-              <div className="text-xs font-mono text-muted-foreground uppercase tracking-widest">Published Articles</div>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap gap-2 mb-10">
-            {ALL_FILTERS.map((f) => (
-              <button key={f} onClick={() => { setActiveFilter(f); setShowAll(false); }}
-                className={`px-4 py-1.5 text-xs font-mono uppercase tracking-wider border transition-colors ${activeFilter === f ? "bg-primary text-primary-foreground border-primary" : "border-border text-muted-foreground hover:border-primary/50 hover:text-foreground"}`}>
-                {f} {f === "All" ? `(${BLOG_POSTS.length})` : `(${BLOG_POSTS.filter(p => p.tag === f).length})`}
-              </button>
-            ))}
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {visiblePosts.map((post, i) => (
-              <motion.div key={post.title} className="bg-background border border-border p-7 hover:border-primary/40 transition-all group cursor-pointer flex flex-col"
-                initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: (i % 9) * 0.06 }}
-                onClick={() => scrollTo("#contact")}>
-                <div className="flex items-center justify-between mb-5">
-                  <span className="flex items-center gap-2 text-xs font-mono text-primary uppercase tracking-wider bg-primary/10 border border-primary/20 px-2.5 py-1">
-                    {post.icon}{post.category}
-                  </span>
-                  <span className="text-xs text-muted-foreground font-mono">{post.readTime}</span>
-                </div>
-                <h3 className="text-base font-serif font-medium mb-3 group-hover:text-primary transition-colors leading-snug flex-1">{post.title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed mb-5">{post.excerpt}</p>
-                <div className="flex items-center justify-between">
-                  <span className="text-xs border border-border px-2.5 py-1 font-mono text-muted-foreground">{post.tag}</span>
-                  <span className="flex items-center gap-1 text-xs text-primary opacity-0 group-hover:opacity-100 transition-opacity font-mono uppercase tracking-wider">
-                    Discuss this <ExternalLink className="h-3 w-3" />
-                  </span>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-
-          {filteredPosts.length > VISIBLE_DEFAULT && (
-            <div className="mt-8 text-center">
-              <button onClick={() => setShowAll(!showAll)}
-                className="border border-border px-8 py-3 text-sm font-mono uppercase tracking-widest text-muted-foreground hover:border-primary hover:text-primary transition-colors">
-                {showAll ? `Show Less` : `Show All ${filteredPosts.length} Articles`}
-              </button>
-            </div>
-          )}
-
-          <div className="mt-12 text-center border-t border-border pt-12">
-            <p className="text-muted-foreground mb-6 text-sm">Need a custom analysis or research paper on a specific topic?</p>
-            <Button variant="outline" size="lg" className="rounded-none h-12 px-10 border-primary/40 text-primary hover:bg-primary hover:text-primary-foreground transition-colors" onClick={() => scrollTo("#contact")}>
-              Request a Custom Report
-            </Button>
-          </div>
-        </div>
-      </section>
-
       {/* ── MARKET RESEARCH REPORTS ── */}
       <section id="reports" className="py-28 border-b border-border bg-card/30">
         <div className="container mx-auto px-6">
@@ -618,6 +553,71 @@ export default function Home() {
                 Request Custom Brief
               </Button>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── BLOG / INSIGHTS ── */}
+      <section id="blog" className="py-28 border-b border-border">
+        <div className="container mx-auto px-6">
+          <div className="mb-10 flex flex-col md:flex-row justify-between items-end gap-6">
+            <div>
+              <div className="flex items-center gap-4 mb-4"><div className="h-px w-8 bg-primary" /><span className="text-primary font-mono text-xs uppercase tracking-widest">Research Library</span></div>
+              <h2 className="text-3xl md:text-5xl font-serif font-medium mb-3">Research & Analysis</h2>
+              <p className="text-muted-foreground max-w-xl">60 deep-dive articles across all domains — the same frameworks applied in real engagements, shared freely.</p>
+            </div>
+            <div className="text-right shrink-0">
+              <div className="text-3xl font-serif text-primary font-medium">60</div>
+              <div className="text-xs font-mono text-muted-foreground uppercase tracking-widest">Published Articles</div>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap gap-2 mb-10">
+            {ALL_FILTERS.map((f) => (
+              <button key={f} onClick={() => { setActiveFilter(f); setShowAll(false); }}
+                className={`px-4 py-1.5 text-xs font-mono uppercase tracking-wider border transition-colors ${activeFilter === f ? "bg-primary text-primary-foreground border-primary" : "border-border text-muted-foreground hover:border-primary/50 hover:text-foreground"}`}>
+                {f} {f === "All" ? `(${BLOG_POSTS.length})` : `(${BLOG_POSTS.filter(p => p.tag === f).length})`}
+              </button>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {visiblePosts.map((post, i) => (
+              <motion.div key={post.title} className="bg-background border border-border p-7 hover:border-primary/40 transition-all group cursor-pointer flex flex-col"
+                initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: (i % 9) * 0.06 }}
+                onClick={() => scrollTo("#contact")}>
+                <div className="flex items-center justify-between mb-5">
+                  <span className="flex items-center gap-2 text-xs font-mono text-primary uppercase tracking-wider bg-primary/10 border border-primary/20 px-2.5 py-1">
+                    {post.icon}{post.category}
+                  </span>
+                  <span className="text-xs text-muted-foreground font-mono">{post.readTime}</span>
+                </div>
+                <h3 className="text-base font-serif font-medium mb-3 group-hover:text-primary transition-colors leading-snug flex-1">{post.title}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed mb-5">{post.excerpt}</p>
+                <div className="flex items-center justify-between">
+                  <span className="text-xs border border-border px-2.5 py-1 font-mono text-muted-foreground">{post.tag}</span>
+                  <span className="flex items-center gap-1 text-xs text-primary opacity-0 group-hover:opacity-100 transition-opacity font-mono uppercase tracking-wider">
+                    Discuss this <ExternalLink className="h-3 w-3" />
+                  </span>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          {filteredPosts.length > VISIBLE_DEFAULT && (
+            <div className="mt-8 text-center">
+              <button onClick={() => setShowAll(!showAll)}
+                className="border border-border px-8 py-3 text-sm font-mono uppercase tracking-widest text-muted-foreground hover:border-primary hover:text-primary transition-colors">
+                {showAll ? `Show Less` : `Show All ${filteredPosts.length} Articles`}
+              </button>
+            </div>
+          )}
+
+          <div className="mt-12 text-center border-t border-border pt-12">
+            <p className="text-muted-foreground mb-6 text-sm">Need a custom analysis or research paper on a specific topic?</p>
+            <Button variant="outline" size="lg" className="rounded-none h-12 px-10 border-primary/40 text-primary hover:bg-primary hover:text-primary-foreground transition-colors" onClick={() => scrollTo("#contact")}>
+              Request a Custom Report
+            </Button>
           </div>
         </div>
       </section>
