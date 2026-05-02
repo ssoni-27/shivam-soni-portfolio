@@ -5,6 +5,10 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
 import StratIQ from "@/pages/StratIQ";
+import BusinessDiligence from "@/pages/services/BusinessDiligence";
+import EquityResearch from "@/pages/services/EquityResearch";
+import MarketAnalysis from "@/pages/services/MarketAnalysis";
+import ResearchPaper from "@/pages/services/ResearchPaper";
 
 const queryClient = new QueryClient();
 
@@ -13,6 +17,10 @@ function Router() {
     <Switch>
       <Route path="/" component={Home} />
       <Route path="/stratiq" component={StratIQ} />
+      <Route path="/services/business-diligence" component={BusinessDiligence} />
+      <Route path="/services/equity-research" component={EquityResearch} />
+      <Route path="/services/market-analysis" component={MarketAnalysis} />
+      <Route path="/services/research-paper-writing" component={ResearchPaper} />
       <Route component={NotFound} />
     </Switch>
   );

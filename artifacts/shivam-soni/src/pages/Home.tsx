@@ -361,18 +361,26 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-border">
             {[
-              { title: "Business Diligence", desc: "Comprehensive due diligence for businesses, startups, and acquisition targets. Risk identification, financial validation, and strategic assessment.", icon: <Briefcase className="h-7 w-7 text-primary mb-5" />, cta: "Start Diligence" },
-              { title: "Equity Research", desc: "Institutional-grade equity research leveraging DCF, LBO, and comparable analysis with Bloomberg Terminal data. Valuations you can stand behind.", icon: <BarChart3 className="h-7 w-7 text-primary mb-5" />, cta: "Get a Report" },
-              { title: "Market Analysis", desc: "In-depth market research for enterprises and startups — TAM/SAM/SOM sizing, competitive mapping, and go-to-market opportunity assessment.", icon: <TrendingUp className="h-7 w-7 text-primary mb-5" />, cta: "Explore Markets" },
-              { title: "Research Paper Writing", desc: "Expert thesis structuring and drafting for BAMS, MBA, and PhD researchers. From literature review to methodology to citations — publication-ready.", icon: <GraduationCap className="h-7 w-7 text-primary mb-5" />, cta: "Get Help" },
+              { title: "Business Diligence", desc: "Comprehensive due diligence for businesses, startups, and acquisition targets. Risk identification, financial validation, and strategic assessment.", icon: <Briefcase className="h-7 w-7 text-primary mb-5" />, cta: "Explore Methodology", href: "/services/business-diligence", badge: "Custom Quote" },
+              { title: "Equity Research", desc: "Institutional-grade equity research leveraging DCF, LBO, and comparable analysis with Bloomberg Terminal data. Valuations you can stand behind.", icon: <BarChart3 className="h-7 w-7 text-primary mb-5" />, cta: "Explore Methodology", href: "/services/equity-research", badge: "Custom Quote" },
+              { title: "Market Analysis", desc: "In-depth market research for enterprises and startups — TAM/SAM/SOM sizing, competitive mapping, and go-to-market opportunity assessment.", icon: <TrendingUp className="h-7 w-7 text-primary mb-5" />, cta: "Explore Methodology", href: "/services/market-analysis", badge: "Custom Quote" },
+              { title: "Research Paper Writing", desc: "Expert thesis structuring and drafting for BAMS, MBA, and PhD researchers. From literature review to methodology to citations — publication-ready.", icon: <GraduationCap className="h-7 w-7 text-primary mb-5" />, cta: "Explore Methodology", href: "/services/research-paper-writing", badge: "₹2,500 Fixed" },
             ].map((s, i) => (
-              <motion.div key={i} className="bg-background p-10 hover:bg-card/40 transition-colors group cursor-default flex flex-col justify-between"
+              <motion.a key={i} href={s.href}
+                className="bg-background p-10 hover:bg-card/40 transition-colors group cursor-pointer flex flex-col justify-between relative"
                 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.1 }}>
-                <div>{s.icon}<h3 className="text-xl font-serif font-medium mb-3 group-hover:text-primary transition-colors">{s.title}</h3><p className="text-muted-foreground leading-relaxed text-sm">{s.desc}</p></div>
-                <button onClick={() => scrollTo("#contact")} className="mt-6 flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-primary opacity-0 group-hover:opacity-100 transition-opacity">
+                <div>
+                  <div className="flex items-start justify-between mb-2">
+                    {s.icon}
+                    <span className="text-xs font-mono text-primary border border-primary/30 bg-primary/5 px-2.5 py-1 uppercase tracking-wider">{s.badge}</span>
+                  </div>
+                  <h3 className="text-xl font-serif font-medium mb-3 group-hover:text-primary transition-colors">{s.title}</h3>
+                  <p className="text-muted-foreground leading-relaxed text-sm">{s.desc}</p>
+                </div>
+                <div className="mt-6 flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-primary border-t border-border/50 pt-5 group-hover:gap-3 transition-all">
                   {s.cta} <ArrowRight className="h-3 w-3" />
-                </button>
-              </motion.div>
+                </div>
+              </motion.a>
             ))}
           </div>
         </div>
