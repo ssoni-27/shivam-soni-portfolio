@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Menu, X, ArrowRight, BarChart3, Briefcase, Award, GraduationCap, ChevronRight, Mail, Phone, BookOpen, TrendingUp, FlaskConical, Building2, ExternalLink, CheckCircle, Star, Sparkles, IndianRupee, Loader2 } from "lucide-react";
+import { Menu, X, ArrowRight, BarChart3, Briefcase, Award, GraduationCap, ChevronRight, Mail, Phone, BookOpen, TrendingUp, FlaskConical, Building2, ExternalLink, CheckCircle, Star, Sparkles, IndianRupee, Loader2, Globe, Cpu, Zap, Truck, ShoppingBag, Package, Utensils, Settings, Leaf, HardHat, Landmark, Ship, Radio, Plane, Stethoscope } from "lucide-react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import photo1 from "@assets/1000076207-removebg-preview_1777631898285.png";
@@ -8,9 +8,31 @@ import photo2 from "@assets/1000079219-removebg-preview_1777631898284.png";
 const NAV_LINKS = [
   { name: "Expertise", href: "#services" },
   { name: "Pricing", href: "#pricing" },
+  { name: "Reports", href: "#reports" },
   { name: "Insights", href: "#blog" },
   { name: "Experience", href: "#experience" },
   { name: "Contact", href: "#contact" },
+];
+
+// ── bussinessinsights.com industry report categories ──────────────────────
+const INDUSTRIES = [
+  { name: "Healthcare", id: 1, slug: "Healthcare", icon: <Stethoscope className="h-5 w-5" />, color: "from-emerald-500/20", reports: ["Global Biosimilars Treatment Market 2020–2035", "Global Digital Biomarkers Market 2020–2035", "Global Residual DNA Testing Market 2020–2035"] },
+  { name: "Chemical & Material", id: 2, slug: "Chemical-&-Material", icon: <FlaskConical className="h-5 w-5" />, color: "from-yellow-500/20", reports: ["Advanced Materials Market Size & Forecast 2025", "Specialty Chemicals Global Report 2020–2035", "Polymer Composites Industry Analysis 2025"] },
+  { name: "Information & Technology", id: 3, slug: "Information-&-Technology", icon: <Cpu className="h-5 w-5" />, color: "from-blue-500/20", reports: ["Global IoT for Fisheries & Aquaculture Market", "Global Location-Based Services (LBS) Market", "Global Geomarketing Market 2020–2035"] },
+  { name: "Semiconductor & Electronics", id: 4, slug: "Semiconductor-&-Electronics", icon: <Zap className="h-5 w-5" />, color: "from-violet-500/20", reports: ["Power Semiconductor Market Forecast 2020–2035", "Global PCB Manufacturing Market Analysis", "Wearable Electronics Market 2020–2035"] },
+  { name: "Automotive & Transportation", id: 5, slug: "Automotive-&-Transportation", icon: <Truck className="h-5 w-5" />, color: "from-orange-500/20", reports: ["Electric Vehicle (EV) Global Market 2020–2035", "Autonomous Vehicles Market Size & Outlook", "Connected Car Technology Market 2025"] },
+  { name: "Consumer Goods", id: 6, slug: "Consumers-Goods", icon: <ShoppingBag className="h-5 w-5" />, color: "from-pink-500/20", reports: ["D2C Consumer Goods India Market Analysis", "Luxury Goods Global Forecast 2020–2035", "E-Commerce Consumer Behaviour Report 2025"] },
+  { name: "Packaging", id: 7, slug: "Packaging", icon: <Package className="h-5 w-5" />, color: "from-amber-500/20", reports: ["Sustainable Packaging Market 2020–2035", "Smart Packaging Technology Global Report", "Flexible Packaging Industry Analysis 2025"] },
+  { name: "Food & Beverages", id: 8, slug: "Food-and-Beverages", icon: <Utensils className="h-5 w-5" />, color: "from-red-500/20", reports: ["Functional Foods & Nutraceuticals Market 2025", "Plant-Based Food Market Global Forecast", "Beverage Innovation Market Report 2020–2035"] },
+  { name: "Machinery & Equipment", id: 9, slug: "Machinery-and-Equipments", icon: <Settings className="h-5 w-5" />, color: "from-slate-500/20", reports: ["Industrial Automation Market 2020–2035", "Agricultural Machinery Global Forecast", "Robotics & Smart Manufacturing Report 2025"] },
+  { name: "Agriculture", id: 10, slug: "Agriculture", icon: <Leaf className="h-5 w-5" />, color: "from-green-500/20", reports: ["Precision Agriculture Market 2020–2035", "AgriTech Global Investment & Market Report", "Crop Protection Chemicals Industry Analysis"] },
+  { name: "Construction", id: 11, slug: "Construction", icon: <HardHat className="h-5 w-5" />, color: "from-stone-500/20", reports: ["Green Building Materials Market 2020–2035", "Global Infrastructure Investment Forecast", "Smart Construction Technology Report 2025"] },
+  { name: "BFSI", id: 12, slug: "BFSI", icon: <Landmark className="h-5 w-5" />, color: "from-indigo-500/20", reports: ["Fintech Global Market Forecast 2020–2035", "InsurTech Industry Analysis & Forecast", "Open Banking Market Opportunities 2025"] },
+  { name: "Logistics", id: 13, slug: "Logistics", icon: <Ship className="h-5 w-5" />, color: "from-cyan-500/20", reports: ["Cold Chain Logistics Market 2020–2035", "Last-Mile Delivery Technology Forecast", "Global Supply Chain Analytics Report 2025"] },
+  { name: "Energy & Power", id: 14, slug: "Energy-&-Power", icon: <Zap className="h-5 w-5" />, color: "from-teal-500/20", reports: ["Renewable Energy Market Global Forecast", "Battery Storage Technology Market 2020–2035", "Smart Grid Industry Analysis & Outlook 2025"] },
+  { name: "Medical Devices", id: 15, slug: "Medical-Devices", icon: <Globe className="h-5 w-5" />, color: "from-rose-500/20", reports: ["Diagnostic Imaging Devices Market 2020–2035", "Surgical Robotics Global Market Forecast", "Point-of-Care Diagnostics Report 2025"] },
+  { name: "Telecommunication", id: 16, slug: "Telecommunication", icon: <Radio className="h-5 w-5" />, color: "from-sky-500/20", reports: ["5G Infrastructure Market 2020–2035 Forecast", "Satellite Communication Global Report", "Telecom Tower Industry Analysis 2025"] },
+  { name: "Aerospace & Defence", id: 18, slug: "Aerospace-&-Defence", icon: <Plane className="h-5 w-5" />, color: "from-gray-500/20", reports: ["Defence Electronics Market 2020–2035", "Commercial Aviation Fleet Forecast 2025", "Space Exploration Technology Market Report"] },
 ];
 
 // ── 10 posts per category ──────────────────────────────────────────────────
@@ -504,6 +526,98 @@ export default function Home() {
             <Button variant="outline" size="lg" className="rounded-none h-12 px-10 border-primary/40 text-primary hover:bg-primary hover:text-primary-foreground transition-colors" onClick={() => scrollTo("#contact")}>
               Request a Custom Report
             </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* ── MARKET RESEARCH REPORTS ── */}
+      <section id="reports" className="py-28 border-b border-border bg-card/30">
+        <div className="container mx-auto px-6">
+          <div className="mb-6 flex flex-col md:flex-row justify-between items-end gap-6">
+            <div>
+              <div className="flex items-center gap-4 mb-4"><div className="h-px w-8 bg-primary" /><span className="text-primary font-mono text-xs uppercase tracking-widest">Powered by Bussiness Insights</span></div>
+              <h2 className="text-3xl md:text-5xl font-serif font-medium mb-3">Global Market Research Reports</h2>
+              <p className="text-muted-foreground max-w-2xl leading-relaxed">Institutional-grade market intelligence across 17 industry verticals. Every report is 180+ pages of data-backed analysis — forecasts, competitive landscape, TAM sizing, and strategic insights through 2035.</p>
+            </div>
+            <div className="shrink-0 text-right">
+              <div className="text-3xl font-serif text-primary font-medium">17</div>
+              <div className="text-xs font-mono text-muted-foreground uppercase tracking-widest">Industry Verticals</div>
+            </div>
+          </div>
+
+          {/* Value proposition strip */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-12 p-6 border border-border bg-background">
+            {[
+              { label: "Report Depth", value: "180+ pages" },
+              { label: "Forecast Horizon", value: "Through 2035" },
+              { label: "Base Year", value: "2024 Data" },
+              { label: "Report Price", value: "$3,250" },
+            ].map((s) => (
+              <div key={s.label} className="text-center">
+                <div className="text-xl font-serif text-primary font-medium">{s.value}</div>
+                <div className="text-xs font-mono text-muted-foreground uppercase tracking-wider mt-0.5">{s.label}</div>
+              </div>
+            ))}
+          </div>
+
+          {/* Industry grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mb-10">
+            {INDUSTRIES.map((ind, i) => (
+              <motion.a
+                key={ind.id}
+                href={`https://bussinessinsights.com/industries/${ind.slug}/${ind.id}`}
+                target="_blank"
+                rel="noreferrer"
+                className="group block border border-border hover:border-primary/50 bg-background hover:bg-card/50 transition-all p-5"
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: (i % 8) * 0.05 }}
+              >
+                {/* Header */}
+                <div className={`flex items-center gap-3 mb-4 pb-4 border-b border-border`}>
+                  <div className={`h-9 w-9 shrink-0 flex items-center justify-center bg-gradient-to-br ${ind.color} to-transparent border border-border text-primary`}>
+                    {ind.icon}
+                  </div>
+                  <div>
+                    <div className="font-serif text-sm font-medium group-hover:text-primary transition-colors leading-tight">{ind.name}</div>
+                    <div className="text-xs text-muted-foreground font-mono mt-0.5">Market Research</div>
+                  </div>
+                </div>
+                {/* Sample reports */}
+                <ul className="space-y-2 mb-4">
+                  {ind.reports.map((r) => (
+                    <li key={r} className="flex items-start gap-2 text-xs text-muted-foreground leading-snug">
+                      <ChevronRight className="h-3 w-3 text-primary shrink-0 mt-0.5" />
+                      <span>{r}</span>
+                    </li>
+                  ))}
+                </ul>
+                {/* CTA */}
+                <div className="flex items-center gap-1.5 text-xs font-mono text-primary uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity mt-3 pt-3 border-t border-border/50">
+                  View All Reports <ExternalLink className="h-3 w-3" />
+                </div>
+              </motion.a>
+            ))}
+          </div>
+
+          {/* Bottom CTA bar */}
+          <div className="border border-primary/30 bg-primary/5 p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div>
+              <div className="text-xs font-mono text-primary uppercase tracking-widest mb-2">Access Institutional Market Intelligence</div>
+              <h3 className="text-2xl font-serif font-medium mb-1">Need a specific industry report?</h3>
+              <p className="text-sm text-muted-foreground">I can source, analyse, and deliver a customised market research brief for any sector — branded for your board, investor deck, or internal strategy.</p>
+            </div>
+            <div className="flex flex-col sm:flex-row gap-3 shrink-0">
+              <a href="https://bussinessinsights.com/" target="_blank" rel="noreferrer">
+                <Button variant="outline" className="rounded-none h-11 px-7 border-primary/40 text-primary hover:bg-primary hover:text-primary-foreground font-mono text-xs uppercase tracking-widest whitespace-nowrap">
+                  Browse All Reports <ExternalLink className="ml-2 h-3.5 w-3.5" />
+                </Button>
+              </a>
+              <Button className="rounded-none h-11 px-7 font-mono text-xs uppercase tracking-widest whitespace-nowrap" onClick={() => scrollTo("#contact")}>
+                Request Custom Brief
+              </Button>
+            </div>
           </div>
         </div>
       </section>
