@@ -25,3 +25,12 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - `pnpm --filter @workspace/api-server run dev` — run API server locally
 
 See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details.
+
+## GitHub Push
+
+The Replit GitHub OAuth integration was dismissed by the user. To push to GitHub, use a **Personal Access Token** stored as the secret `GITHUB_TOKEN`, then run:
+
+```bash
+git remote add origin https://<username>:<GITHUB_TOKEN>@github.com/<username>/<repo>.git
+git push -u origin main
+```
